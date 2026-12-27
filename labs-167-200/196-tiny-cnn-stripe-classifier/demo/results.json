@@ -1,0 +1,117 @@
+{
+  "metrics": [
+    [
+      "Train images",
+      "80",
+      "Generated 8\u00d78 stripe images"
+    ],
+    [
+      "Trainable parameters",
+      "10",
+      "Shared 3\u00d73 filter + bias"
+    ],
+    [
+      "Holdout accuracy",
+      "97.5%",
+      "Global max pooling"
+    ],
+    [
+      "Cross-entropy",
+      "0.175",
+      "Gradient training"
+    ]
+  ],
+  "chart": [
+    "Holdout accuracy (%)",
+    "Balanced chance",
+    "Trained CNN"
+  ],
+  "points": [
+    [
+      "2",
+      50,
+      90.0
+    ],
+    [
+      "4",
+      50,
+      97.5
+    ],
+    [
+      "6",
+      50,
+      97.5
+    ],
+    [
+      "8",
+      50,
+      97.5
+    ],
+    [
+      "10",
+      50,
+      97.5
+    ],
+    [
+      "12",
+      50,
+      97.5
+    ],
+    [
+      "14",
+      50,
+      97.5
+    ]
+  ],
+  "columns": [
+    "Epoch",
+    "Log loss",
+    "Accuracy",
+    "Bias"
+  ],
+  "rows": [
+    [
+      2,
+      0.464,
+      0.9,
+      -1.0533
+    ],
+    [
+      4,
+      0.3429,
+      0.975,
+      -2.1199
+    ],
+    [
+      6,
+      0.2771,
+      0.975,
+      -2.9036
+    ],
+    [
+      8,
+      0.2377,
+      0.975,
+      -3.5166
+    ],
+    [
+      10,
+      0.2097,
+      0.975,
+      -4.0154
+    ],
+    [
+      12,
+      0.1899,
+      0.975,
+      -4.4397
+    ],
+    [
+      14,
+      0.1749,
+      0.975,
+      -4.8086
+    ]
+  ],
+  "note": "Small trained convolutional classifier with valid 3\u00d73 convolution, max-pooling, logistic output and SGD; pure Python, not a library CNN or real vision dataset."
+}

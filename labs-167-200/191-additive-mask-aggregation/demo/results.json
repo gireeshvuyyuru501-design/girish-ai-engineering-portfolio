@@ -1,0 +1,92 @@
+{
+  "metrics": [
+    [
+      "Participants",
+      "7",
+      "Synthetic scalar updates"
+    ],
+    [
+      "Masked total",
+      "621",
+      "Pairwise masks cancel"
+    ],
+    [
+      "Expected total",
+      "621",
+      "Unmasked sum modulo prime"
+    ],
+    [
+      "Dropout sum",
+      "653223",
+      "Wrong if a participant leaves"
+    ]
+  ],
+  "chart": [
+    "Aggregation result",
+    "Expected total",
+    "Masked computation"
+  ],
+  "points": [
+    [
+      "All clients",
+      621,
+      621
+    ],
+    [
+      "Drop last",
+      583,
+      653223
+    ]
+  ],
+  "columns": [
+    "Client",
+    "Synthetic value",
+    "Masked value",
+    "Participation"
+  ],
+  "rows": [
+    [
+      1,
+      117,
+      939432,
+      "Included"
+    ],
+    [
+      2,
+      87,
+      7447,
+      "Included"
+    ],
+    [
+      3,
+      120,
+      278492,
+      "Included"
+    ],
+    [
+      4,
+      90,
+      331397,
+      "Included"
+    ],
+    [
+      5,
+      85,
+      59939,
+      "Included"
+    ],
+    [
+      6,
+      84,
+      36519,
+      "Included"
+    ],
+    [
+      7,
+      38,
+      347401,
+      "Included"
+    ]
+  ],
+  "note": "Pedagogical additive pairwise mask cancellation with a deterministic PRNG and visible original inputs. Not cryptographically secure; no key exchange, privacy claim or dropout recovery."
+}

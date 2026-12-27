@@ -1,0 +1,172 @@
+{
+  "metrics": [
+    [
+      "Raster cells",
+      "144",
+      "Synthetic elevation grid"
+    ],
+    [
+      "Exposed population",
+      "1568",
+      "Cells below water level"
+    ],
+    [
+      "Population share",
+      "26.1%",
+      "Synthetic population counts"
+    ],
+    [
+      "High-depth cells",
+      "14",
+      "Depth > 1 model unit"
+    ]
+  ],
+  "chart": [
+    "Grid exposure by row",
+    "Total cells",
+    "Inundated cells"
+  ],
+  "points": [
+    [
+      "0",
+      12,
+      6
+    ],
+    [
+      "1",
+      12,
+      5
+    ],
+    [
+      "2",
+      12,
+      4
+    ],
+    [
+      "3",
+      12,
+      3
+    ],
+    [
+      "4",
+      12,
+      4
+    ],
+    [
+      "5",
+      12,
+      4
+    ],
+    [
+      "6",
+      12,
+      3
+    ],
+    [
+      "7",
+      12,
+      3
+    ],
+    [
+      "8",
+      12,
+      2
+    ],
+    [
+      "9",
+      12,
+      1
+    ],
+    [
+      "10",
+      12,
+      1
+    ],
+    [
+      "11",
+      12,
+      1
+    ]
+  ],
+  "columns": [
+    "Raster row",
+    "Wet cells",
+    "Exposed people",
+    "Water level"
+  ],
+  "rows": [
+    [
+      0,
+      6,
+      260,
+      4.7
+    ],
+    [
+      1,
+      5,
+      280,
+      4.7
+    ],
+    [
+      2,
+      4,
+      220,
+      4.7
+    ],
+    [
+      3,
+      3,
+      136,
+      4.7
+    ],
+    [
+      4,
+      4,
+      128,
+      4.7
+    ],
+    [
+      5,
+      4,
+      92,
+      4.7
+    ],
+    [
+      6,
+      3,
+      156,
+      4.7
+    ],
+    [
+      7,
+      3,
+      128,
+      4.7
+    ],
+    [
+      8,
+      2,
+      83,
+      4.7
+    ],
+    [
+      9,
+      1,
+      20,
+      4.7
+    ],
+    [
+      10,
+      1,
+      9,
+      4.7
+    ],
+    [
+      11,
+      1,
+      56,
+      4.7
+    ]
+  ],
+  "note": "Toy bathtub flood model over synthetic grid; no actual geography, connectivity, hydrology, Rasterio or GeoPandas. Not for real safety decisions."
+}

@@ -1,0 +1,101 @@
+{
+  "metrics": [
+    [
+      "Input dimensions",
+      "4",
+      "Correlated synthetic vectors"
+    ],
+    [
+      "Latent dimensions",
+      "2",
+      "Linear bottleneck"
+    ],
+    [
+      "Initial test MSE",
+      "0.28133",
+      "Before training"
+    ],
+    [
+      "Final test MSE",
+      "0.00029",
+      "Reconstruction loss"
+    ]
+  ],
+  "chart": [
+    "Autoencoder test MSE",
+    "Initial",
+    "Trained"
+  ],
+  "points": [
+    [
+      "4",
+      0.28132661678223486,
+      0.012809856693603643
+    ],
+    [
+      "8",
+      0.28132661678223486,
+      0.00027945913668916115
+    ],
+    [
+      "12",
+      0.28132661678223486,
+      0.0002856804193761453
+    ],
+    [
+      "16",
+      0.28132661678223486,
+      0.00028599346707200755
+    ],
+    [
+      "20",
+      0.28132661678223486,
+      0.0002859824631186903
+    ],
+    [
+      "24",
+      0.28132661678223486,
+      0.00028595952004840144
+    ],
+    [
+      "28",
+      0.28132661678223486,
+      0.00028593639485456504
+    ]
+  ],
+  "columns": [
+    "Epoch",
+    "Test MSE"
+  ],
+  "rows": [
+    [
+      4,
+      0.01281
+    ],
+    [
+      8,
+      0.000279
+    ],
+    [
+      12,
+      0.000286
+    ],
+    [
+      16,
+      0.000286
+    ],
+    [
+      20,
+      0.000286
+    ],
+    [
+      24,
+      0.000286
+    ],
+    [
+      28,
+      0.000286
+    ]
+  ],
+  "note": "Actual linear encoder/decoder parameters trained with manual backpropagation. A tiny reconstruction lab, not VAE, generative model or framework."
+}

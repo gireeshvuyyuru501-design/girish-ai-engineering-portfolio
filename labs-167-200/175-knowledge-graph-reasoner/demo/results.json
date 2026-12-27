@@ -1,0 +1,120 @@
+{
+  "metrics": [
+    [
+      "Asserted relations",
+      "4",
+      "Management edges"
+    ],
+    [
+      "Inferred relations",
+      "6",
+      "Transitive closure"
+    ],
+    [
+      "Constraint violations",
+      "1",
+      "Both endpoints need Employee type"
+    ],
+    [
+      "Facts",
+      "8",
+      "Triple tuples"
+    ]
+  ],
+  "chart": [
+    "Relations by source",
+    "Asserted",
+    "Closure"
+  ],
+  "points": [
+    [
+      "Alice",
+      1,
+      4
+    ],
+    [
+      "Bob",
+      1,
+      3
+    ],
+    [
+      "Cara",
+      1,
+      2
+    ],
+    [
+      "Dev",
+      1,
+      1
+    ]
+  ],
+  "columns": [
+    "Manager",
+    "Reports to manager",
+    "Source",
+    "Validation"
+  ],
+  "rows": [
+    [
+      "Alice",
+      "Bob",
+      "Asserted",
+      "OK"
+    ],
+    [
+      "Alice",
+      "Cara",
+      "Inferred",
+      "OK"
+    ],
+    [
+      "Alice",
+      "Dev",
+      "Inferred",
+      "OK"
+    ],
+    [
+      "Alice",
+      "Eli",
+      "Inferred",
+      "Missing Employee type"
+    ],
+    [
+      "Bob",
+      "Cara",
+      "Asserted",
+      "OK"
+    ],
+    [
+      "Bob",
+      "Dev",
+      "Inferred",
+      "OK"
+    ],
+    [
+      "Bob",
+      "Eli",
+      "Inferred",
+      "Missing Employee type"
+    ],
+    [
+      "Cara",
+      "Dev",
+      "Asserted",
+      "OK"
+    ],
+    [
+      "Cara",
+      "Eli",
+      "Inferred",
+      "Missing Employee type"
+    ],
+    [
+      "Dev",
+      "Eli",
+      "Asserted",
+      "Missing Employee type"
+    ]
+  ],
+  "note": "Python triple tuples with transitive closure and custom validation, not RDFLib or SHACL conformance."
+}

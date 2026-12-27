@@ -1,0 +1,137 @@
+{
+  "metrics": [
+    [
+      "Lineage nodes",
+      "8",
+      "Deterministic DAG digest"
+    ],
+    [
+      "Changed input",
+      "features",
+      "Simulated version change"
+    ],
+    [
+      "Rebuild required",
+      "5",
+      "Transitive invalidation"
+    ],
+    [
+      "Reusable artifacts",
+      "3",
+      "Digest unchanged"
+    ]
+  ],
+  "chart": [
+    "Artifact state",
+    "Available",
+    "Needs rebuild"
+  ],
+  "points": [
+    [
+      "source",
+      1,
+      0
+    ],
+    [
+      "validate",
+      1,
+      0
+    ],
+    [
+      "features",
+      1,
+      1
+    ],
+    [
+      "train",
+      1,
+      1
+    ],
+    [
+      "evaluate",
+      1,
+      1
+    ],
+    [
+      "package",
+      1,
+      1
+    ],
+    [
+      "release",
+      1,
+      1
+    ],
+    [
+      "docs",
+      1,
+      0
+    ]
+  ],
+  "columns": [
+    "Stage",
+    "Dependencies",
+    "Old digest",
+    "New digest",
+    "Decision"
+  ],
+  "rows": [
+    [
+      "source",
+      "none",
+      "2f1fa7269d2f",
+      "2f1fa7269d2f",
+      "Reuse"
+    ],
+    [
+      "validate",
+      "source",
+      "41c03bbea9bb",
+      "41c03bbea9bb",
+      "Reuse"
+    ],
+    [
+      "features",
+      "validate",
+      "50cf5c1fa5ae",
+      "3faffb79b21d",
+      "Rebuild"
+    ],
+    [
+      "train",
+      "features",
+      "4ebc87d5086c",
+      "22dd8fe45722",
+      "Rebuild"
+    ],
+    [
+      "evaluate",
+      "train, features",
+      "7eb77808c771",
+      "66c3fea3749b",
+      "Rebuild"
+    ],
+    [
+      "package",
+      "train, evaluate",
+      "603d5f129ad2",
+      "b1e8ad9fb693",
+      "Rebuild"
+    ],
+    [
+      "release",
+      "package",
+      "5dcd1f073e8a",
+      "892ad03b91e6",
+      "Rebuild"
+    ],
+    [
+      "docs",
+      "none",
+      "83fee4fb50a5",
+      "83fee4fb50a5",
+      "Reuse"
+    ]
+  ],
+  "note": "Content-addressed DAG manifest with transitive rebuild decisions; hashes synthetic recipe strings, not full artifact bytes or a deployed MLflow/DVC pipeline."
+}

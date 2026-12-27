@@ -1,0 +1,81 @@
+{
+  "metrics": [
+    [
+      "Offline transitions",
+      "700",
+      "Logged random behavior"
+    ],
+    [
+      "Holdout transitions",
+      "200",
+      "No policy rollouts"
+    ],
+    [
+      "Matched reward",
+      "2.980",
+      "64 matched actions"
+    ],
+    [
+      "Behavior reward",
+      "-0.389",
+      "Unfiltered holdout"
+    ]
+  ],
+  "chart": [
+    "Learned Q values by state",
+    "Action 0",
+    "Chosen action"
+  ],
+  "points": [
+    [
+      "0",
+      12.083949076132559,
+      12.083949076132559
+    ],
+    [
+      "1",
+      7.3088681071502,
+      12.193492266385276
+    ],
+    [
+      "2",
+      6.951898862457622,
+      12.114464054654595
+    ]
+  ],
+  "columns": [
+    "State",
+    "Q action 0",
+    "Q action 1",
+    "Q action 2",
+    "Greedy",
+    "Synthetic best"
+  ],
+  "rows": [
+    [
+      0,
+      12.084,
+      7.179,
+      6.93,
+      0,
+      0
+    ],
+    [
+      1,
+      7.309,
+      12.193,
+      7.231,
+      1,
+      1
+    ],
+    [
+      2,
+      6.952,
+      7.01,
+      12.114,
+      2,
+      2
+    ]
+  ],
+  "note": "Tabular Q-learning on static logged transitions; matched action reward is not a full off-policy return estimate. No TorchRL or Gymnasium."
+}

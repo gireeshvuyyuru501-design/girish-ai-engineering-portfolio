@@ -1,0 +1,77 @@
+{
+  "metrics": [
+    [
+      "Artifacts",
+      "3",
+      "Synthetic inventory"
+    ],
+    [
+      "Verified",
+      "2",
+      "SHA-256 + demo HMAC"
+    ],
+    [
+      "Tampered",
+      "1",
+      "Controlled scenario"
+    ],
+    [
+      "Signing",
+      "Local demo key",
+      "Not a trust chain"
+    ]
+  ],
+  "chart": [
+    "Integrity checks",
+    "Expected",
+    "Verified"
+  ],
+  "points": [
+    [
+      "model.json",
+      1,
+      0
+    ],
+    [
+      "config.json",
+      1,
+      1
+    ],
+    [
+      "README.md",
+      1,
+      1
+    ]
+  ],
+  "columns": [
+    "Artifact",
+    "Bytes",
+    "Expected hash prefix",
+    "Actual hash prefix",
+    "Result"
+  ],
+  "rows": [
+    [
+      "model.json",
+      40,
+      "b3f8b318219b",
+      "e3a2d6f7a4de",
+      "Mismatch"
+    ],
+    [
+      "config.json",
+      17,
+      "8a1ed50b6d1d",
+      "8a1ed50b6d1d",
+      "Verified"
+    ],
+    [
+      "README.md",
+      19,
+      "1fe0411b4def",
+      "1fe0411b4def",
+      "Verified"
+    ]
+  ],
+  "note": "Local file inventory and integrity check; hardcoded demonstration HMAC key is not secure provenance. No CycloneDX-compliant SBOM or Sigstore."
+}

@@ -1,0 +1,113 @@
+{
+  "metrics": [
+    [
+      "Token routes",
+      "120",
+      "Synthetic router logits"
+    ],
+    [
+      "Peak expert load",
+      "28",
+      "Naive peak 73"
+    ],
+    [
+      "Dropped tokens",
+      "0",
+      "Capacity constraint"
+    ],
+    [
+      "Avg score tradeoff",
+      "0.088",
+      "Top-choice score minus routed score"
+    ]
+  ],
+  "chart": [
+    "Tokens per expert",
+    "Unconstrained top-1",
+    "Capacity-balanced"
+  ],
+  "points": [
+    [
+      "0",
+      73,
+      28
+    ],
+    [
+      "1",
+      24,
+      26
+    ],
+    [
+      "2",
+      7,
+      20
+    ],
+    [
+      "3",
+      4,
+      14
+    ],
+    [
+      "4",
+      7,
+      14
+    ],
+    [
+      "5",
+      5,
+      18
+    ]
+  ],
+  "columns": [
+    "Expert",
+    "Naive",
+    "Balanced",
+    "Capacity",
+    "Naive overload"
+  ],
+  "rows": [
+    [
+      0,
+      73,
+      28,
+      28,
+      45
+    ],
+    [
+      1,
+      24,
+      26,
+      28,
+      0
+    ],
+    [
+      2,
+      7,
+      20,
+      28,
+      0
+    ],
+    [
+      3,
+      4,
+      14,
+      28,
+      0
+    ],
+    [
+      4,
+      7,
+      14,
+      28,
+      0
+    ],
+    [
+      5,
+      5,
+      18,
+      28,
+      0
+    ]
+  ],
+  "note": "Greedy capacity-aware routing for synthetic logits; not a trained mixture-of-experts model or distributed expert execution."
+}

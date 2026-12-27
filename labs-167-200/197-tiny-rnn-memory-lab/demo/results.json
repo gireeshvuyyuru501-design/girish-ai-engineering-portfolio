@@ -1,0 +1,106 @@
+{
+  "metrics": [
+    [
+      "Training sequences",
+      "140",
+      "Five binary inputs"
+    ],
+    [
+      "Trainable scalars",
+      "4",
+      "Recurrent + output weights"
+    ],
+    [
+      "Holdout accuracy",
+      "100.0%",
+      "BPTT-trained tiny RNN"
+    ],
+    [
+      "Cross entropy",
+      "0.006",
+      "Synthetic memory task"
+    ]
+  ],
+  "chart": [
+    "Holdout accuracy (%)",
+    "Balanced chance",
+    "RNN"
+  ],
+  "points": [
+    [
+      "3",
+      50,
+      100
+    ],
+    [
+      "6",
+      50,
+      100
+    ],
+    [
+      "9",
+      50,
+      100
+    ],
+    [
+      "12",
+      50,
+      100
+    ],
+    [
+      "15",
+      50,
+      100
+    ],
+    [
+      "18",
+      50,
+      100
+    ]
+  ],
+  "columns": [
+    "Epoch",
+    "Log loss",
+    "Accuracy",
+    "Recurrent weight"
+  ],
+  "rows": [
+    [
+      3,
+      0.0474,
+      1,
+      2.4999
+    ],
+    [
+      6,
+      0.0212,
+      1,
+      2.6124
+    ],
+    [
+      9,
+      0.0136,
+      1,
+      2.6685
+    ],
+    [
+      12,
+      0.01,
+      1,
+      2.7054
+    ],
+    [
+      15,
+      0.0079,
+      1,
+      2.7328
+    ],
+    [
+      18,
+      0.0065,
+      1,
+      2.7544
+    ]
+  ],
+  "note": "Trains a single-hidden-state tanh recurrent network using backpropagation through time and clipped SGD. Tiny capacity may underfit; not LSTM, PyTorch or language-model training."
+}

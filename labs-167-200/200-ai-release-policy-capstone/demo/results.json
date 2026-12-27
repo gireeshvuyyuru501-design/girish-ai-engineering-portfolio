@@ -1,0 +1,584 @@
+{
+  "metrics": [
+    [
+      "Rollback actions",
+      "2",
+      "Two consecutive breaches"
+    ],
+    [
+      "Approval holds",
+      "2",
+      "Manual release gate"
+    ],
+    [
+      "Accepted approvals",
+      "2",
+      "Synthetic authorization fixtures"
+    ],
+    [
+      "Final state",
+      "CANARY",
+      "State machine"
+    ]
+  ],
+  "chart": [
+    "Latency monitoring (ms)",
+    "Policy limit",
+    "Synthetic observations"
+  ],
+  "points": [
+    [
+      "1",
+      260,
+      182.9
+    ],
+    [
+      "2",
+      260,
+      167.2
+    ],
+    [
+      "3",
+      260,
+      180.0
+    ],
+    [
+      "4",
+      260,
+      191.5
+    ],
+    [
+      "5",
+      260,
+      171.8
+    ],
+    [
+      "6",
+      260,
+      166.1
+    ],
+    [
+      "7",
+      260,
+      183.8
+    ],
+    [
+      "8",
+      260,
+      160.4
+    ],
+    [
+      "9",
+      260,
+      164.5
+    ],
+    [
+      "10",
+      260,
+      142.1
+    ],
+    [
+      "11",
+      260,
+      311.4
+    ],
+    [
+      "12",
+      260,
+      347.9
+    ],
+    [
+      "13",
+      260,
+      355.9
+    ],
+    [
+      "14",
+      260,
+      352.6
+    ],
+    [
+      "15",
+      260,
+      344.2
+    ],
+    [
+      "16",
+      260,
+      174.6
+    ],
+    [
+      "17",
+      260,
+      177.9
+    ],
+    [
+      "18",
+      260,
+      185.2
+    ],
+    [
+      "19",
+      260,
+      172.6
+    ],
+    [
+      "20",
+      260,
+      143.2
+    ],
+    [
+      "21",
+      260,
+      182.3
+    ],
+    [
+      "22",
+      260,
+      106.6
+    ],
+    [
+      "23",
+      260,
+      159.8
+    ],
+    [
+      "24",
+      260,
+      195.0
+    ],
+    [
+      "25",
+      260,
+      190.3
+    ],
+    [
+      "26",
+      260,
+      316.0
+    ],
+    [
+      "27",
+      260,
+      352.5
+    ],
+    [
+      "28",
+      260,
+      156.5
+    ],
+    [
+      "29",
+      260,
+      194.5
+    ],
+    [
+      "30",
+      260,
+      159.3
+    ],
+    [
+      "31",
+      260,
+      191.6
+    ],
+    [
+      "32",
+      260,
+      183.6
+    ],
+    [
+      "33",
+      260,
+      203.5
+    ],
+    [
+      "34",
+      260,
+      158.3
+    ],
+    [
+      "35",
+      260,
+      174.1
+    ],
+    [
+      "36",
+      260,
+      114.6
+    ]
+  ],
+  "columns": [
+    "Window",
+    "Latency ms",
+    "Error %",
+    "Risk",
+    "Prior state",
+    "Action",
+    "Next state",
+    "Approval"
+  ],
+  "rows": [
+    [
+      1,
+      182.9,
+      1.31,
+      "OK",
+      "canary",
+      "Promote simulated",
+      "active",
+      "No"
+    ],
+    [
+      2,
+      167.2,
+      0.88,
+      "OK",
+      "active",
+      "No change",
+      "active",
+      "No"
+    ],
+    [
+      3,
+      180.0,
+      0.84,
+      "OK",
+      "active",
+      "No change",
+      "active",
+      "No"
+    ],
+    [
+      4,
+      191.5,
+      1.25,
+      "OK",
+      "active",
+      "No change",
+      "active",
+      "No"
+    ],
+    [
+      5,
+      171.8,
+      1.29,
+      "OK",
+      "active",
+      "No change",
+      "active",
+      "No"
+    ],
+    [
+      6,
+      166.1,
+      1.86,
+      "OK",
+      "active",
+      "No change",
+      "active",
+      "No"
+    ],
+    [
+      7,
+      183.8,
+      2.3,
+      "OK",
+      "active",
+      "No change",
+      "active",
+      "No"
+    ],
+    [
+      8,
+      160.4,
+      2.09,
+      "OK",
+      "active",
+      "No change",
+      "active",
+      "No"
+    ],
+    [
+      9,
+      164.5,
+      1.42,
+      "OK",
+      "active",
+      "No change",
+      "active",
+      "No"
+    ],
+    [
+      10,
+      142.1,
+      1.56,
+      "OK",
+      "active",
+      "No change",
+      "active",
+      "No"
+    ],
+    [
+      11,
+      311.4,
+      8.07,
+      "Breach",
+      "active",
+      "No change",
+      "active",
+      "No"
+    ],
+    [
+      12,
+      347.9,
+      8.23,
+      "Breach",
+      "active",
+      "Rollback simulated",
+      "rollback",
+      "No"
+    ],
+    [
+      13,
+      355.9,
+      8.51,
+      "Breach",
+      "rollback",
+      "No change",
+      "rollback",
+      "No"
+    ],
+    [
+      14,
+      352.6,
+      7.55,
+      "Breach",
+      "rollback",
+      "No change",
+      "rollback",
+      "No"
+    ],
+    [
+      15,
+      344.2,
+      7.74,
+      "Breach",
+      "rollback",
+      "No change",
+      "rollback",
+      "No"
+    ],
+    [
+      16,
+      174.6,
+      2.09,
+      "OK",
+      "rollback",
+      "Hold for approval",
+      "hold",
+      "No"
+    ],
+    [
+      17,
+      177.9,
+      0.16,
+      "OK",
+      "hold",
+      "No change",
+      "hold",
+      "No"
+    ],
+    [
+      18,
+      185.2,
+      1.79,
+      "OK",
+      "hold",
+      "No change",
+      "hold",
+      "No"
+    ],
+    [
+      19,
+      172.6,
+      2.2,
+      "OK",
+      "hold",
+      "Approval accepted",
+      "canary",
+      "Yes"
+    ],
+    [
+      20,
+      143.2,
+      0.76,
+      "OK",
+      "canary",
+      "No change",
+      "canary",
+      "No"
+    ],
+    [
+      21,
+      182.3,
+      0,
+      "OK",
+      "canary",
+      "Promote simulated",
+      "active",
+      "No"
+    ],
+    [
+      22,
+      106.6,
+      1.61,
+      "OK",
+      "active",
+      "No change",
+      "active",
+      "No"
+    ],
+    [
+      23,
+      159.8,
+      2.4,
+      "OK",
+      "active",
+      "No change",
+      "active",
+      "No"
+    ],
+    [
+      24,
+      195.0,
+      1.79,
+      "OK",
+      "active",
+      "No change",
+      "active",
+      "No"
+    ],
+    [
+      25,
+      190.3,
+      0.74,
+      "OK",
+      "active",
+      "No change",
+      "active",
+      "No"
+    ],
+    [
+      26,
+      316.0,
+      8.86,
+      "Breach",
+      "active",
+      "No change",
+      "active",
+      "No"
+    ],
+    [
+      27,
+      352.5,
+      7.13,
+      "Breach",
+      "active",
+      "Rollback simulated",
+      "rollback",
+      "No"
+    ],
+    [
+      28,
+      156.5,
+      1.8,
+      "OK",
+      "rollback",
+      "Hold for approval",
+      "hold",
+      "No"
+    ],
+    [
+      29,
+      194.5,
+      1.21,
+      "OK",
+      "hold",
+      "No change",
+      "hold",
+      "No"
+    ],
+    [
+      30,
+      159.3,
+      2.04,
+      "OK",
+      "hold",
+      "No change",
+      "hold",
+      "No"
+    ],
+    [
+      31,
+      191.6,
+      1.28,
+      "OK",
+      "hold",
+      "No change",
+      "hold",
+      "No"
+    ],
+    [
+      32,
+      183.6,
+      1.57,
+      "OK",
+      "hold",
+      "No change",
+      "hold",
+      "No"
+    ],
+    [
+      33,
+      203.5,
+      1.07,
+      "OK",
+      "hold",
+      "No change",
+      "hold",
+      "No"
+    ],
+    [
+      34,
+      158.3,
+      0.75,
+      "OK",
+      "hold",
+      "Approval accepted",
+      "canary",
+      "Yes"
+    ],
+    [
+      35,
+      174.1,
+      1.29,
+      "OK",
+      "canary",
+      "No change",
+      "canary",
+      "No"
+    ],
+    [
+      36,
+      114.6,
+      0.71,
+      "OK",
+      "canary",
+      "No change",
+      "canary",
+      "No"
+    ]
+  ],
+  "note": "End-to-end simulated model release observability and policy state machine, with explicit approval gates. No live deployment, production credentials, or autonomous infrastructure changes."
+}

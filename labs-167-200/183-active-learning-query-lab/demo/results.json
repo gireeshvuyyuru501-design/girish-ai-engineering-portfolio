@@ -1,0 +1,139 @@
+{
+  "metrics": [
+    [
+      "Initial labels",
+      "12",
+      "Shared seed set"
+    ],
+    [
+      "Label budget",
+      "60",
+      "6 per round"
+    ],
+    [
+      "Active accuracy",
+      "99.4%",
+      "Uncertainty queries"
+    ],
+    [
+      "Random accuracy",
+      "95.0%",
+      "Equal label budget"
+    ]
+  ],
+  "chart": [
+    "Holdout accuracy (%)",
+    "Random queries",
+    "Uncertainty queries"
+  ],
+  "points": [
+    [
+      "12",
+      91.66666666666666,
+      91.66666666666666
+    ],
+    [
+      "18",
+      91.66666666666666,
+      96.66666666666667
+    ],
+    [
+      "24",
+      90.0,
+      94.44444444444444
+    ],
+    [
+      "30",
+      95.0,
+      100
+    ],
+    [
+      "36",
+      93.33333333333333,
+      98.33333333333333
+    ],
+    [
+      "42",
+      90.55555555555556,
+      98.33333333333333
+    ],
+    [
+      "48",
+      90.0,
+      99.44444444444444
+    ],
+    [
+      "54",
+      90.0,
+      98.88888888888889
+    ],
+    [
+      "60",
+      95.0,
+      99.44444444444444
+    ]
+  ],
+  "columns": [
+    "Round",
+    "Labels",
+    "Random accuracy",
+    "Active accuracy"
+  ],
+  "rows": [
+    [
+      0,
+      12,
+      0.9167,
+      0.9167
+    ],
+    [
+      1,
+      18,
+      0.9167,
+      0.9667
+    ],
+    [
+      2,
+      24,
+      0.9,
+      0.9444
+    ],
+    [
+      3,
+      30,
+      0.95,
+      1
+    ],
+    [
+      4,
+      36,
+      0.9333,
+      0.9833
+    ],
+    [
+      5,
+      42,
+      0.9056,
+      0.9833
+    ],
+    [
+      6,
+      48,
+      0.9,
+      0.9944
+    ],
+    [
+      7,
+      54,
+      0.9,
+      0.9889
+    ],
+    [
+      8,
+      60,
+      0.95,
+      0.9944
+    ]
+  ],
+  "note": "Real logistic regression fit and uncertainty sampling on synthetic separable data; oracle labels are simulated, no annotation service."
+}
