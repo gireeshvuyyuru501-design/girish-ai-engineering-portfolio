@@ -38,4 +38,6 @@ Run **python -m lab.gpu_verify** on an isolated compatible NVIDIA host after gen
 
 For Dask-cuDF, UCX, multi-node features, Kubernetes and release-gated TensorRT/Triton follow [the additional run instructions](README.md). On a Gloo-capable CPU host try DS_ACCELERATOR=cpu python -m torch.distributed.run --standalone --nproc-per-node=1 -m lab.zero_cpu. For two local Ray actors run python -m lab.ray_eval.
 
-No GPU bandwidth, transfer latency, kernel throughput, Nsight traces, production deployment or human feedback results were observed.
+On the original CPU host, no GPU bandwidth, transfer latency, kernel throughput, Nsight traces, production deployment or human feedback results were observed.
+
+See the [subsequent single-T4 results](../README.md#single-gpu-colab-results) for separate Colab checks.

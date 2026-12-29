@@ -54,7 +54,7 @@ POST /batch accepts 1–512 rows up to 2 MB. GET /snapshot returns sampled recor
 
 [Benchmark JSON](benchmark.json) records one local run with Python 3.12 and scikit-learn 1.8.0. Run `python smoke.py` to repeat with an in-memory database. Twenty batches of 15 synthetic records yielded 240 distinct prompts, 60 duplicates and 12 selected examples across six clusters. Median ingest time was 20.705 ms and nearest-rank p95 was 40.15 ms. The timer includes validation, database work and selection, excluding HTTP overhead and browser refresh. This small replay does not establish production latency or GPU speedup.
 
-## Optional NVIDIA path — hardware verification pending
+## Optional NVIDIA path — single-GPU checks completed
 
 Start in a Linux RAPIDS environment with matching CUDA driver, cuDF, cuML, CuPy, PyTorch CUDA, pandas, Dask-cuDF and Dask-CUDA. See the [RAPIDS installer](https://docs.rapids.ai/install/). Install the CPU requirements in the same compatible environment.
 
@@ -98,3 +98,16 @@ python -m lab.interop --framework torch
 ```
 
 The Parquet script was renamed to avoid shadowing Dask's distributed package. Run it in a fresh Python process.
+
+### Second T4 run on December 29, 2026
+
+Nine checks reported success in the author's Colab console at revision 496058f. Nsight Compute started, but its result is unknown. The raw profiler files are not included here.
+
+* The RAPIDS test passed with cuDF and cuML PCA/K-Means, checking 240 unique prompts, 12 selections and a positive mean norm.
+* On 1,024 synthetic vectors, cuVS CAGRA returned 873 pairs. Over 95% matched within their source group. UMAP and HDBSCAN produced 29 non-noise groups from eight generating centers. The test checks pair agreement, not recovery of the eight centers.
+* Dask-CUDA 26.06.00, distributed and Dask-cuDF imported successfully. No worker was launched by this check.
+* CUDA row norms passed again. The PyTorch and JAX checks verified pointer identity. TensorFlow verified the DLPack reduction numerically.
+* The unprofiled 64 MiB benchmark measured 5.443 ms (12.33 GB/s) host to device and 0.578 ms (232.12 GB/s effective) within the GPU.
+* Nsight Systems generated `transfer_profile.nsys-rep`. The profiled run measured 5.451 ms and 0.599 ms respectively.
+
+Run `TEST_GPU=1 python -m unittest test_curator.Tests.test_gpu` and `python -m lab.gpu_vectors` for the RAPIDS and vector checks. Run `python -m lab.interop --framework jax` or substitute `tensorflow` for the other handoffs.
