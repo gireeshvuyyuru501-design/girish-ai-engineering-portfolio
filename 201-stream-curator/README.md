@@ -1,0 +1,64 @@
+# Stream Curator | Live instruction sampling
+
+Girish Vuyyuru · Project 201 · MIT
+
+A local microbatch service for selecting a small, diverse set of examples before supervised fine-tuning. It accepts live HTTP writes, persists the best answer per normalized prompt and serves a polling dashboard and a training JSONL export.
+
+![Live CPU dashboard on synthetic input](dashboard.png)
+
+## Run locally
+
+Use Python 3.12 in a virtual environment. Run these commands from this folder.
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest -v
+python smoke.py
+python curator.py
+```
+
+Open http://127.0.0.1:8787/ and run `python replay.py` in a second terminal. The dashboard refreshes every 1.5 seconds. Stop the server with Ctrl+C. SQLite persists across restarts. Use `python curator.py --db :memory:` for a clean replay. Stop any existing server on 8787 before running smoke.py.
+
+### Send your own data
+
+```sh
+curl -X POST http://127.0.0.1:8787/batch -H 'Content-Type: application/json' -d '[{"instruction":"Count exceptions in A B B","output":"One A","quality":0.91}]'
+curl http://127.0.0.1:8787/sft -o training.jsonl
+```
+
+POST /batch accepts 1–512 rows up to 2 MB. GET /snapshot returns sampled records with cluster and quality. GET /sft exports only instruction and output. Use synthetic or cleared data only. The service binds to localhost and has no authentication.
+
+## Design and trade-offs
+
+1. Validate the entire batch. Case-fold and collapse whitespace. Keep the highest supplied quality per key across batches, retaining the first answer on a tie. Quality is a caller score, not a learned reward.
+2. Hash character n-grams into 512 features for the last 2,048 distinct inserts. Reduce to at most 12 principal components and cluster with up to six K-Means centers.
+3. Select one top answer per cluster before choosing second-ranked answers. Break equal ranks by quality and prompt. This favors coverage and may overweight small clusters.
+4. Refit on reads and writes. Cluster IDs can change between windows. A single HTTP worker serializes requests. The window bounds feature memory, while SQLite storage grows with unique keys.
+
+## Measured CPU replay
+
+[Benchmark JSON](benchmark.json) records one local run with Python 3.12 and scikit-learn 1.8.0. Run `python smoke.py` to repeat with an in-memory database. Twenty batches of 15 synthetic records yielded 240 distinct prompts, 60 duplicates and 12 selected examples across six clusters. Median ingest time was 20.705 ms and nearest-rank p95 was 40.15 ms. The timer includes validation, database work and selection, excluding HTTP overhead and browser refresh. This small replay does not establish production latency or GPU speedup.
+
+## Optional NVIDIA path — hardware verification pending
+
+Start in a Linux RAPIDS environment with matching CUDA driver, cuDF, cuML, CuPy, PyTorch CUDA, pandas, Dask-cuDF and Dask-CUDA. See the [RAPIDS installer](https://docs.rapids.ai/install/). Install the CPU requirements in the same compatible environment.
+
+```sh
+TEST_GPU=1 python -m unittest -v
+python verify_cuda.py
+python curator.py --gpu --db :memory:
+# Second terminal
+python replay.py --delay 0.02
+```
+
+GPU mode deduplicates within batches in cuDF and runs cuML PCA and K-Means. PyTorch consumes the projected CuPy matrix through DLPack and checks the device pointer. Only this handoff shares memory. SQLite, feature hashing, final labels and the HTTP layer use the host. GPU mode fails if required packages or devices are missing.
+
+Optional offline prepass on a multi-GPU host with Parquet input containing the same three fields and a fresh output directory:
+
+```sh
+python distributed.py input.parquet curated_parquet
+nsys profile --trace=cuda,nvtx,osrt -o pipeline env TEST_GPU=1 python -m unittest test_curator.Tests.test_gpu
+ncu --kernel-name regex:norms python verify_cuda.py
+```
+
+The Dask-cuDF prepass uses lowercase normalization and arbitrary tie selection. It is independent of the online service. The CUDA C++ row-norm kernel is a standalone correctness experiment with a PyTorch reference. No GPU, distributed execution, profiler results or model training are claimed. Compare CPU and GPU on equivalent fresh runs and examine copy costs before scaling.

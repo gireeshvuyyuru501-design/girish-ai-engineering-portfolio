@@ -1,0 +1,11 @@
+{
+  "backend": "cpu",
+  "batches": 20,
+  "received": 300,
+  "duplicates": 60,
+  "unique": 240,
+  "clusters": 6,
+  "selected": 12,
+  "median_ms": 20.705,
+  "p95_ms": 40.15
+}

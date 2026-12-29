@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stream Curator</title>
+<style>
+body{background:#101827;color:#f9fafb;font:16px system-ui;margin:5% auto;width:90%;max-width:1120px}
+header,section,article{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header{justify-content:space-between}h1{font-size:44px;margin:10px 0}small,b{color:#63e6bb;letter-spacing:1px}
+a{background:#63e6bb;color:#102638;padding:14px;border-radius:8px;text-decoration:none;font-weight:bold}
+section{margin:30px 0}div{flex:1;background:#1d293c;padding:20px;border-radius:10px;color:#b7c8df}
+strong{display:block;font-size:38px;color:white}article{padding:14px 0;border-bottom:1px solid #344059}span{flex:1;min-width:200px}
+p{color:#aabed6}meter{width:110px;accent-color:#63e6bb}
+</style>
+<header><main><small id="state">CONNECTING</small><h1>Stream Curator</h1></main><a href="/sft" download="training.jsonl">Export SFT ↓</a></header>
+<p>Rolling instruction selection · Latest 2,048 unique prompts · Quality ranked within each cluster</p>
+<section id="stats"></section><h2>Training shortlist</h2><p>Cluster / Instruction / Supplied quality</p><main id="items"></main>
+<script>
+const el=id=>document.getElementById(id);
+function node(tag,value){let n=document.createElement(tag);n.textContent=value;return n}
+async function refresh(){
+ try{
+ let r=await fetch('/snapshot',{cache:'no-store'});if(!r.ok)throw Error();
+ let s=await r.json();el('state').textContent='● LIVE   /   '+s.backend.toUpperCase()+'   /   LOCAL';
+ el('stats').replaceChildren(...Object.entries({'Unique prompts':s.unique,'Active window':s.window,'Clusters':s.clusters,'Selected':s.selected.length}).map(([k,v])=>{let d=node('div',k);d.append(node('strong',v));return d}));
+ el('items').replaceChildren(...s.selected.map(x=>{let a=node('article',''),m=node('meter','');m.value=x.quality;a.append(node('b','C'+x.cluster),node('span',x.instruction),m,node('code',x.quality.toFixed(2)));return a}));
+ }catch{el('state').textContent='OFFLINE · last available snapshot'}
+ finally{setTimeout(refresh,1500)}
+}refresh()
+</script></html>
