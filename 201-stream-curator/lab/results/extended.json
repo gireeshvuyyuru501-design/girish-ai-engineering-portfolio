@@ -1,0 +1,91 @@
+{
+  "jax": {
+    "framework": "jax",
+    "version": "0.7.2",
+    "device": "cpu",
+    "shared_pointer": true,
+    "max_count_error": 0.0017862319946289062,
+    "rounded_correct": 24,
+    "rows": 24
+  },
+  "tensorflow": {
+    "framework": "tensorflow",
+    "version": "2.20.0",
+    "device": "cpu",
+    "shared_pointer": true,
+    "max_count_error": 0.0017862319946289062,
+    "rounded_correct": 24,
+    "rows": 24
+  },
+  "schedule": {
+    "steps": 48,
+    "max_update": 0.00024119392037391663,
+    "scheduler": "DeepSpeed WarmupDecayLR",
+    "device": "cpu"
+  },
+  "feedback": {
+    "source": "rule",
+    "train": 6,
+    "validation": 2,
+    "preferred_selected": 2
+  },
+  "gpu": {
+    "torch": "2.6.0+cpu",
+    "cuda": null,
+    "devices": [],
+    "checks": {
+      "cudf_cuml": {
+        "status": "blocked",
+        "reason": "needs 1 CUDA devices"
+      },
+      "cagra_umap": {
+        "status": "blocked",
+        "reason": "needs 1 CUDA devices"
+      },
+      "cuda_kernel": {
+        "status": "blocked",
+        "reason": "needs 1 CUDA devices"
+      },
+      "torch_bridge": {
+        "status": "blocked",
+        "reason": "needs 1 CUDA devices"
+      },
+      "jax_bridge": {
+        "status": "blocked",
+        "reason": "needs 1 CUDA devices"
+      },
+      "tensorflow_bridge": {
+        "status": "blocked",
+        "reason": "needs 1 CUDA devices"
+      },
+      "bandwidth": {
+        "status": "blocked",
+        "reason": "needs 1 CUDA devices"
+      },
+      "nsys": {
+        "status": "blocked",
+        "reason": "needs 1 CUDA devices"
+      },
+      "ncu": {
+        "status": "blocked",
+        "reason": "needs 1 CUDA devices"
+      },
+      "nccl": {
+        "status": "blocked",
+        "reason": "needs 2 CUDA devices"
+      },
+      "megatron": {
+        "status": "blocked",
+        "reason": "needs 2 CUDA devices"
+      },
+      "deepspeed": {
+        "status": "blocked",
+        "reason": "needs 2 CUDA devices"
+      },
+      "vllm": {
+        "status": "blocked",
+        "reason": "needs 1 CUDA devices"
+      }
+    }
+  }
+}

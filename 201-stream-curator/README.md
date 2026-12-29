@@ -1,6 +1,9 @@
 # Stream Curator | Live instruction sampling
 
 Girish Vuyyuru · Project 201 · MIT
+
+[CPU, CUDA compilation and deployment validation report](lab/VALIDATION.md)
+
 ## End-to-end training experiment
 
 [Run the training lab](lab/README.md) · [Measured results](lab/results) · [Evaluation dashboard](lab/results/comparison.png)

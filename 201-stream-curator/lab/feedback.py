@@ -51,7 +51,8 @@ def main():
         loss.backward()
         opt.step()
     val = policy(features[split:]).squeeze(-1).detach()
-    torch.save(dict(policy=policy.state_dict(),reward=reward.state_dict()),"run/reranker.pt")
+    target = "run/reranker_supplied.pt" if args.preferences else "run/reranker.pt"
+    torch.save(dict(policy=policy.state_dict(),reward=reward.state_dict()),target)
     print(json.dumps(dict(source="supplied" if args.preferences else "synthetic",train=split,
                       validation=len(val),preferred_selected=int((val[:,0]>val[:,1]).sum())),indent=2))
 
