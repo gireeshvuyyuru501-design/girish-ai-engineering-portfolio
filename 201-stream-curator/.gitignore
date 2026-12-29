@@ -9,3 +9,7 @@ run/
 *.onnx
 *.plan
 *.safetensors
+
+run_gpu/
+gpu_results/
+*.onnx.data

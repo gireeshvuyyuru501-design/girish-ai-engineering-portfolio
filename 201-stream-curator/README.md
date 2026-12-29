@@ -132,3 +132,24 @@ The Colab metrics at revision 8e6cdb0 show 240 optimizer steps per stage for a 7
 Pretraining won by 0.00052 over SFT. DPO increased loss. These values measure token prediction on the selection split, not exact answer accuracy or independent test performance. No human preferences were used.
 
 Run `python -m lab.train --gpu --steps 240 --out run_gpu` once. With the saved checkpoints present, run `python -m lab.check_gpu_answers` to compare raw greedy answers before any corrections. Keep the local run_gpu folder private.
+
+
+### Post-training checks on the T4 run
+
+**Deployment blocked.** Both saved CUDA checkpoints scored 0/24 raw greedy exact matches. The selected checkpoint also scored 0/24 in ONNX Runtime and in a local two-actor Ray CPU evaluation. The arithmetic validator supplied all 24 correct answers. This tests six known templates and gives no evidence of model accuracy beyond them.
+
+The original opset 17 export failed ONNX Runtime graph validation in Colab. With opset 18 and embedded weights, the maximum absolute next-token logit difference from PyTorch was 5.36442e-6 across 24 prompts. A separate single-rank DeepSpeed ZeRO-1 run with PyTorch Adam saved global_step48. This checkpoint has not been evaluated. No multi-GPU speedup was tested.
+
+To repeat with the saved run_gpu directory, use a fresh working directory so existing checkpoints stay intact. Install the lab dependencies plus onnxscript, Ray and DeepSpeed in a compatible CUDA environment.
+
+```bash
+export PYTHONPATH="$PWD"
+work=$(mktemp -d)
+cp -r run_gpu "$work/run"
+cd "$work"
+python -m lab.export
+python -m lab.evaluate
+python -m lab.report
+python -m lab.ray_eval
+python -m torch.distributed.run --standalone --nproc-per-node=1 --module lab.deepspeed_sft
+```

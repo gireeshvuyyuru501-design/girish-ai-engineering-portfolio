@@ -27,7 +27,7 @@ def main():
     path = Path("run/repository/curator/1/model.onnx")
     path.parent.mkdir(parents=True,exist_ok=True)
     x = torch.tensor([[65,SEP]+[PAD]*126],dtype=torch.int32)
-    torch.onnx.export(model,x,str(path),input_names=["ids"],output_names=["logits"],opset_version=17)
+    torch.onnx.export(model,x,str(path),input_names=["ids"],output_names=["logits"],opset_version=18,external_data=False)
     onnx.checker.check_model(str(path))
     sess = ort.InferenceSession(str(path),providers=["CPUExecutionProvider"])
     errors = []
