@@ -76,7 +76,7 @@ nsys profile --trace=cuda,nvtx,osrt -o pipeline env TEST_GPU=1 python -m unittes
 ncu --kernel-name regex:norms python verify_cuda.py
 ```
 
-The Dask-cuDF prepass uses lowercase normalization and arbitrary tie selection. It is independent of the online service. The CUDA C++ row-norm kernel is a standalone correctness experiment with a PyTorch reference. The original curator only prepares data. The separate training lab runs on CPU. Distributed validation is pending. Compare CPU and GPU on equivalent fresh runs and examine copy costs before scaling.
+The Dask-cuDF prepass uses lowercase normalization and arbitrary tie selection. It is independent of the online service. The CUDA C++ row-norm kernel is a standalone correctness experiment with a PyTorch reference. The original curator only prepares data. The separate training lab runs on CPU. One local GPU worker passed. Multi-GPU scaling remains untested. Compare CPU and GPU on equivalent fresh runs and examine copy costs before scaling.
 
 ## Single-GPU Colab results
 
@@ -114,6 +114,6 @@ All 10 checks in the single-T4 Colab run passed at revision 496058f according to
 
 Run `TEST_GPU=1 python -m unittest test_curator.Tests.test_gpu` and `python -m lab.gpu_vectors` for the RAPIDS and vector checks. Run `python -m lab.interop --framework jax` or substitute `tensorflow` for the other handoffs.
 
-### Additional worker test (execution pending)
+### Single-GPU Dask-CUDA worker test — passed
 
-Run `python -m lab.check_dask_worker` from the project directory with pandas, PyArrow, distributed, Dask-CUDA and Dask-cuDF installed. This launches the actual Parquet prepass with one visible GPU and checks the highest-quality rows across four input files. It expects 256 winners from 1,032 rows including invalid records.
+Run `python -m lab.check_dask_worker` from the project directory with pandas, PyArrow, distributed, Dask-CUDA and Dask-cuDF installed. This launches the actual Parquet prepass with one visible GPU and checks the highest-quality rows across four input files. On December 29, 2026, the Colab run at revision 48101d7 passed. A Dask-CUDA worker processed 1,032 synthetic rows (1,024 candidates plus eight invalid rows). The test verified all 256 normalized keys and confirmed that each retained row had output v3 and quality 0.75. This is a separate integration test beyond the ten checks above.
