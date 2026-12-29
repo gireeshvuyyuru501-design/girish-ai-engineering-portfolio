@@ -34,7 +34,9 @@ For live ingestion, start the parent dashboard with python curator.py, run pytho
 - lab.feedback learns a pairwise reward and trains a two-choice REINFORCE reranker on frozen representations. The generator weights remain unchanged in this step. The default uses synthetic preferences. For a human-feedback experiment run python -m lab.feedback --preferences local_pairs.jsonl with at least eight reviewed records containing instruction, chosen and rejected from run/sft.jsonl prompts. For DPO use python -m lab.train --preferences local_pairs.jsonl with the same seed and data. The feedback stage in run.sh always uses synthetic negatives. No human study or PPO training has been performed.
 - Export is fixed to [1,128] int32 token IDs. The model predicts [1,259] logits. ONNX parity tests one next-token vector per validation prompt. Autoregressive exact match measures complete answers separately. Use bash lab/deploy.sh only after a fresh evaluation. It blocks deployment unless all 24 raw answers match. TensorRT conversion is a separate engine build. The Triton configuration serves ONNX, not the TensorRT plan.
 
-## Hardware tracks — pending execution
+## Hardware checks and reproduction commands
+
+See the [single-T4 results](../README.md#single-gpu-colab-results) for completed checks. The table also lists optional tests that require additional hardware or services.
 
 Install compatible versions in isolated environments. The CPU requirements do not install GPU libraries. Select a RAPIDS environment including cuDF, cuML, cuVS, Dask-CUDA, CuPy, CUDA PyTorch and matching drivers. Add the training dependencies without replacing compatible RAPIDS pins.
 

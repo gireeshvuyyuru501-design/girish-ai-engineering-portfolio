@@ -1,6 +1,24 @@
 # Stream Curator | Live instruction sampling
 
-Girish Vuyyuru · Project 201 · MIT
+**Author** [Girish Vuyyuru](https://github.com/gireeshvuyyuru501-design) · Project 201 · [MIT License](LICENSE)
+
+Stream Curator accepts instruction examples over HTTP, removes duplicates and selects training samples across clusters. The training lab compares checkpoints and checks whether the model can generate correct answers before deployment.
+
+[Live dashboard screenshot](dashboard.png) · [Evaluation dashboard](lab/results/comparison.png) · [T4 benchmarks](#single-gpu-colab-results) · [Post-training checks](#post-training-checks-on-the-t4-run)
+
+## Tools and measured results
+
+| Task | Tools | Result |
+| --- | --- | --- |
+| Live sampling | Python, SQLite, scikit-learn | 300 synthetic records yielded 240 unique prompts and 12 selections |
+| GPU curation | NVIDIA RAPIDS, cuDF, cuML, Dask-CUDA, Dask-cuDF | One Tesla T4 retained 256 highest-quality records from 1,032 rows in a separate Parquet test |
+| Vector search and clustering | cuVS CAGRA, PCA, K-Means, UMAP, HDBSCAN | 873 candidate pairs in a 1,024-vector test |
+| Kernel and transfer profiling | CUDA C++, CuPy, Nsight Systems, Nsight Compute | Verified row norms and measured 5.44 ms median host-to-device latency for 64 MiB |
+| Tensor exchange | DLPack, CUDA Array Interface, PyTorch, JAX, TensorFlow | Verified shared pointers for PyTorch and JAX and numerical agreement for TensorFlow |
+| Training | Hugging Face Transformers, PyTorch, DeepSpeed ZeRO-1 | 720 steps across three stages plus a separate 48-step single-rank run |
+| Evaluation | ONNX, ONNX Runtime, Ray | Both GPU checkpoints scored 0/24 exact matches. Deployment remains blocked |
+
+The tests used synthetic data. Multi-GPU scaling and production deployment remain unverified.
 
 [CPU, CUDA compilation and deployment validation report](lab/VALIDATION.md)
 
