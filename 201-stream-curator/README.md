@@ -101,7 +101,7 @@ The Parquet script was renamed to avoid shadowing Dask's distributed package. Ru
 
 ### Second T4 run on December 29, 2026
 
-Nine checks reported success in the author's Colab console at revision 496058f. Nsight Compute started, but its result is unknown. The raw profiler files are not included here.
+All 10 checks in the single-T4 Colab run passed at revision 496058f according to the author's console log. This is separate from the 13-check lab suite. The raw profiler files are not included here.
 
 * The RAPIDS test passed with cuDF and cuML PCA/K-Means, checking 240 unique prompts, 12 selections and a positive mean norm.
 * On 1,024 synthetic vectors, cuVS CAGRA returned 873 pairs. Over 95% matched within their source group. UMAP and HDBSCAN produced 29 non-noise groups from eight generating centers. The test checks pair agreement, not recovery of the eight centers.
@@ -110,4 +110,10 @@ Nine checks reported success in the author's Colab console at revision 496058f. 
 * The unprofiled 64 MiB benchmark measured 5.443 ms (12.33 GB/s) host to device and 0.578 ms (232.12 GB/s effective) within the GPU.
 * Nsight Systems generated `transfer_profile.nsys-rep`. The profiled run measured 5.451 ms and 0.599 ms respectively.
 
+* Nsight Compute profiled the CUDA `norms` kernel in nine passes, with correctness checks passing, and generated `kernel_profile.ncu-rep`. No kernel speedup was measured.
+
 Run `TEST_GPU=1 python -m unittest test_curator.Tests.test_gpu` and `python -m lab.gpu_vectors` for the RAPIDS and vector checks. Run `python -m lab.interop --framework jax` or substitute `tensorflow` for the other handoffs.
+
+### Additional worker test (execution pending)
+
+Run `python -m lab.check_dask_worker` from the project directory with pandas, PyArrow, distributed, Dask-CUDA and Dask-cuDF installed. This launches the actual Parquet prepass with one visible GPU and checks the highest-quality rows across four input files. It expects 256 winners from 1,032 rows including invalid records.
