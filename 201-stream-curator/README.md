@@ -76,7 +76,7 @@ nsys profile --trace=cuda,nvtx,osrt -o pipeline env TEST_GPU=1 python -m unittes
 ncu --kernel-name regex:norms python verify_cuda.py
 ```
 
-The Dask-cuDF prepass uses lowercase normalization and arbitrary tie selection. It is independent of the online service. The CUDA C++ row-norm kernel is a standalone correctness experiment with a PyTorch reference. The original curator only prepares data. The separate training lab runs on CPU. One local GPU worker passed. Multi-GPU scaling remains untested. Compare CPU and GPU on equivalent fresh runs and examine copy costs before scaling.
+The Dask-cuDF prepass uses lowercase normalization and arbitrary tie selection. It is independent of the online service. The CUDA C++ row-norm kernel is a standalone correctness experiment with a PyTorch reference. The original curator only prepares data. The separate training lab supports CPU and CUDA. One local GPU worker passed. Multi-GPU scaling remains untested. Compare CPU and GPU on equivalent fresh runs and examine copy costs before scaling.
 
 ## Single-GPU Colab results
 
@@ -117,3 +117,18 @@ Run `TEST_GPU=1 python -m unittest test_curator.Tests.test_gpu` and `python -m l
 ### Single-GPU Dask-CUDA worker test — passed
 
 Run `python -m lab.check_dask_worker` from the project directory with pandas, PyArrow, distributed, Dask-CUDA and Dask-cuDF installed. This launches the actual Parquet prepass with one visible GPU and checks the highest-quality rows across four input files. On December 29, 2026, the Colab run at revision 48101d7 passed. A Dask-CUDA worker processed 1,032 synthetic rows (1,024 candidates plus eight invalid rows). The test verified all 256 normalized keys and confirmed that each retained row had output v3 and quality 0.75. This is a separate integration test beyond the ten checks above.
+
+### Tesla T4 training — December 29, 2026
+
+The Colab metrics at revision 8e6cdb0 show 240 optimizer steps per stage for a 75,216-parameter GPT-2 model. Of 300 synthetic records, 240 were unique. Training used 216 prompts, with 48 selected for SFT. The remaining 24 prompts were used for checkpoint selection.
+
+| Stage | Validation answer negative log-likelihood (lower is better) |
+| --- | ---: |
+| Initial | 5.53788 |
+| Pretraining | 0.13405 |
+| Supervised fine-tuning | 0.13457 |
+| DPO with synthetic preferences | 0.58534 |
+
+Pretraining won by 0.00052 over SFT. DPO increased loss. These values measure token prediction on the selection split, not exact answer accuracy or independent test performance. No human preferences were used.
+
+Run `python -m lab.train --gpu --steps 240 --out run_gpu` once. With the saved checkpoints present, run `python -m lab.check_gpu_answers` to compare raw greedy answers before any corrections. Keep the local run_gpu folder private.
