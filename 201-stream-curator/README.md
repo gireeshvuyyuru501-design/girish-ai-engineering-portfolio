@@ -1,6 +1,18 @@
 # Stream Curator | Live instruction sampling
 
 Girish Vuyyuru · Project 201 · MIT
+## End-to-end training experiment
+
+[Run the training lab](lab/README.md) · [Measured results](lab/results) · [Evaluation dashboard](lab/results/comparison.png)
+
+The CPU lab trains a 75,216-parameter Hugging Face GPT-2 model from scratch, performs supervised fine-tuning and direct preference optimization, then exports the lowest-loss checkpoint to ONNX. It also trains a separate reward-based reranker with synthetic preferences. The original online shortlist contains 12 prompts. The offline lab uses a separate 48-example sampling budget with UMAP and HDBSCAN.
+
+![Validation report](lab/results/comparison.png)
+
+**Release blocked.** The raw model produced zero exact answers on 24 synthetic validation prompts. A scikit-learn regression baseline trained on 48 examples matched 17 and abstained on seven outside its training range. All prompts used two exceptions. The baseline learned a slope near one and an intercept near minus two, then rendered a fixed template. A deterministic arithmetic checker independently corrected all 24 Transformer outputs. None of those corrections count as model accuracy.
+
+Run bash lab/run.sh from this directory after installing the lab dependencies. Open run/report.html to review the experiment. For custom inputs, replace the demo-specific reward, reporting and evaluation logic. The optional accelerator scripts are unverified on hardware.
+
 
 A local microbatch service for selecting a small, diverse set of examples before supervised fine-tuning. It accepts live HTTP writes, persists the best answer per normalized prompt and serves a polling dashboard and a training JSONL export.
 
@@ -61,4 +73,4 @@ nsys profile --trace=cuda,nvtx,osrt -o pipeline env TEST_GPU=1 python -m unittes
 ncu --kernel-name regex:norms python verify_cuda.py
 ```
 
-The Dask-cuDF prepass uses lowercase normalization and arbitrary tie selection. It is independent of the online service. The CUDA C++ row-norm kernel is a standalone correctness experiment with a PyTorch reference. No GPU, distributed execution, profiler results or model training are claimed. Compare CPU and GPU on equivalent fresh runs and examine copy costs before scaling.
+The Dask-cuDF prepass uses lowercase normalization and arbitrary tie selection. It is independent of the online service. The CUDA C++ row-norm kernel is a standalone correctness experiment with a PyTorch reference. The original curator only prepares data. The separate training lab runs on CPU. GPU and distributed measurements are pending. Compare CPU and GPU on equivalent fresh runs and examine copy costs before scaling.

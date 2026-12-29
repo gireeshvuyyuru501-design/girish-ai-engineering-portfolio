@@ -1,0 +1,6 @@
+{
+  "source": "synthetic",
+  "train": 38,
+  "validation": 10,
+  "preferred_selected": 10
+}

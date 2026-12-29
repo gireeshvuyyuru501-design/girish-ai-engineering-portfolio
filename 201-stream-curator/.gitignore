@@ -3,3 +3,9 @@ __pycache__/
 *.jsonl
 .venv/
 *.nsys-rep
+run/
+*.ncu-rep
+*.pt
+*.onnx
+*.plan
+*.safetensors

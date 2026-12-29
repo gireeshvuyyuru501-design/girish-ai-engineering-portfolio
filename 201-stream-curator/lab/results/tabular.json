@@ -1,0 +1,11 @@
+{
+  "train": 48,
+  "validation": 24,
+  "abstentions": 7,
+  "exact": 17,
+  "slope": 1.0000000000000002,
+  "intercept": -2.000000000000007,
+  "min": 16,
+  "max": 49,
+  "constant_exceptions": 2
+}

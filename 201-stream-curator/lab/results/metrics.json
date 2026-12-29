@@ -1,0 +1,20 @@
+{
+  "device": "cpu",
+  "raw": 300,
+  "unique": 240,
+  "train": 216,
+  "test": 24,
+  "selected": 48,
+  "preferences": "synthetic",
+  "parameters": 75216,
+  "steps_per_stage": 240,
+  "density_clusters": 7,
+  "noise": 31,
+  "candidate_pairs": 176,
+  "near_removed": 0,
+  "initial_heldout_answer_nll": 5.53788,
+  "pretrain_heldout_answer_nll": 0.10061,
+  "sft_heldout_answer_nll": 0.18688,
+  "dpo_heldout_answer_nll": 0.80742,
+  "serving_stage": "pretrain"
+}
