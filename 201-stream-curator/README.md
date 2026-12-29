@@ -71,9 +71,30 @@ GPU mode deduplicates within batches in cuDF and runs cuML PCA and K-Means. PyTo
 Optional offline prepass on a multi-GPU host with Parquet input containing the same three fields and a fresh output directory:
 
 ```sh
-python distributed.py input.parquet curated_parquet
+python parquet_prepass.py input.parquet curated_parquet
 nsys profile --trace=cuda,nvtx,osrt -o pipeline env TEST_GPU=1 python -m unittest test_curator.Tests.test_gpu
 ncu --kernel-name regex:norms python verify_cuda.py
 ```
 
-The Dask-cuDF prepass uses lowercase normalization and arbitrary tie selection. It is independent of the online service. The CUDA C++ row-norm kernel is a standalone correctness experiment with a PyTorch reference. The original curator only prepares data. The separate training lab runs on CPU. GPU and distributed measurements are pending. Compare CPU and GPU on equivalent fresh runs and examine copy costs before scaling.
+The Dask-cuDF prepass uses lowercase normalization and arbitrary tie selection. It is independent of the online service. The CUDA C++ row-norm kernel is a standalone correctness experiment with a PyTorch reference. The original curator only prepares data. The separate training lab runs on CPU. Distributed validation is pending. Compare CPU and GPU on equivalent fresh runs and examine copy costs before scaling.
+
+## Single-GPU Colab results
+
+On December 29, 2026, the project author ran the following checks on one Tesla T4 with PyTorch 2.14.1+cu130. These results come from the Colab console for the original benchmark and kernel scripts.
+
+| 64 MiB copy | Median of 30 CUDA event timings | Effective throughput |
+| --- | ---: | ---: |
+| Pinned host to device | 5.4343 ms | 12.35 GB/s |
+| Device to device | 0.5632 ms | 238.32 GB/s |
+
+Device throughput counts both reads and writes. These microbenchmarks do not establish an end-to-end speedup. The CUDA C++ row norm passed against PyTorch for 1, 127, 128, 129 and 2,048 rows. CuPy and PyTorch shared the same GPU pointer via both DLPack and the CUDA Array Interface.
+
+Reproduce from this directory with a CUDA-enabled PyTorch installation and CuPy.
+
+```bash
+python -m lab.gpu_bench
+python verify_cuda.py
+python -m lab.interop --framework torch
+```
+
+The Parquet script was renamed to avoid shadowing Dask's distributed package. Run it in a fresh Python process.
