@@ -1,0 +1,36 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Ramp Watch</title>
+<style>
+*{box-sizing:border-box}body{background:#101722;color:#edf3ff;font:16px/1.5 system-ui;margin:0;--a:#ffca77}main{max-width:1120px;margin:auto;padding:30px 4%}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{color:#b9c7da;padding:14px 0;border-bottom:1px solid #324052}small,header,footer,b{font:600 13px monospace;letter-spacing:1px}b,small{color:var(--a)}h1{font-size:clamp(30px,5vw,52px);letter-spacing:-1.8px;line-height:1.1;margin:30px 0 10px}p{color:#bdc9d9;margin:0 0 24px}.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}section{padding:22px;border:1px solid #344358;background:#192435;border-radius:17px;min-width:0}svg{width:100%;display:block;margin:15px 0}button,input{background:#243447;border:1px solid #465871;color:white;padding:11px 15px;border-radius:9px;font:inherit;max-width:100%}button{cursor:pointer}button:hover{border-color:var(--a)}#add,#play{background:var(--a);color:#101722;font-weight:bold}output{display:block;font:bold 40px monospace;color:var(--a);overflow-wrap:anywhere;margin:13px 0}input{width:100%;margin:8px 0}form button{width:100%}footer{margin-top:20px;border-top:1px solid #324052;border-bottom:0}#trail{font:15px monospace;overflow-wrap:anywhere;color:#c5d7ed;margin:14px 0}details{margin-top:14px;color:#c0d0e4}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:720px){.grid{grid-template-columns:1fr}section{padding:15px}}
+</style><main><header><b>GV / STREAM LABS &nbsp; #235</b> Energy systems <span id=status>● READY</span></header>
+<h1>Ramp Watch</h1><p>Find the largest upward change in wind generation between consecutive minutes.</p><div class=grid><section><div class=row><small>INPUT / Power MW</small><span id=count></span></div><svg viewBox="0 0 600 220" role=img aria-label="Input history"></svg>
+<div class=row><button id=play>Start replay</button><button id=step>Step</button><button id=reset>Reset</button><button id=save>Export CSV</button></div>
+</section><section><small>RESULT / MW/min</small><output id=result></output><div id=trail></div><form><label>Power MW<input id=value type=number min=0 max=1000000 step=1 required></label><button id=add>Append observation</button></form></section></div>
+<details><summary>Method and assumptions</summary><p>Find the largest upward change in wind generation between consecutive minutes. Uses the latest 60 observations. Replay uses synthetic data. Manual entry pauses replay. Reset restores the original sample.</p><pre id=formula></pre></details>
+<footer>GIRISH VUYYURU &nbsp; / &nbsp; MIT <span>LOCAL • SYNTHETIC REPLAY + MANUAL INPUT</span></footer></main>
+<script src="metric.js"></script><script>
+const $=id=>document.getElementById(id),seed=[14, 16, 13, 14, 14, 21, 15, 15, 21, 15, 14, 19, 14, 24, 16, 15, 14, 9, 15, 11, 14, 12, 15, 13, 24, 18, 26, 16, 16, 16, 17, 16, 14, 14, 20, 20, 18, 17, 18, 15, 16, 15, 11, 10, 12, 13, 14, 12, 11, 17, 13, 14, 15, 18, 14, 19, 21, 18, 16, 18, 16, 20, 19, 17, 13, 14, 10, 16, 8, 13, 11, 15, 12, 15, 15, 14, 14, 12, 17, 15, 15, 17, 20, 21, 18, 15, 19, 14, 13, 17];
+let a,i,timer;
+function draw(){
+ $('result').textContent=metric(a).toLocaleString('en-US',{maximumSignificantDigits:6});
+ $('count').textContent=a.length+' observations';
+ $('trail').textContent='Latest inputs · '+a.slice(-4).join(' / ');
+ const lo=Math.min(...a),hi=Math.max(...a),points=a.map((v,j)=>[52+j*536/(a.length-1),193-166*(v-lo)/(hi-lo||1)]);
+ document.querySelector('svg').innerHTML=[0,.25,.5,.75,1].map(k=>'<path stroke="#33465d" d="M52 '+(193-166*k)+'h536"/><text fill="#b7cadb" font-size="12" y="'+(197-166*k)+'">'+(lo+k*(hi-lo)).toPrecision(3)+'</text>').join('')+'<polygon fill="#ffca77" opacity=".10" points="52,202 '+points.join(' ')+' 588,202"/><polyline stroke="#ffca77" stroke-width="3" fill="none" points="'+points.join(' ')+'"/>'+points.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="3" fill="#ffca77"/>').join('')
+}
+function pause(){clearInterval(timer);timer=null;$('play').textContent='Start replay';$('status').textContent='● PAUSED'}
+function reset(){pause();a=seed.slice(0,24);i=24;$('value').value=seed[24];$('status').textContent='● READY';draw()}
+function append(x){a=[...a,x].slice(-60);draw()}
+function tick(){append(seed[i++%seed.length]);$('status').textContent=timer?'● REPLAY':'● 1'}
+$('play').onclick=()=>{if(timer)return pause();timer=setInterval(tick,700);$('play').textContent='Pause';tick()};
+$('step').onclick=()=>{pause();tick()};$('reset').onclick=reset;
+document.querySelector('form').onsubmit=e=>{e.preventDefault();pause();append(+$('value').value);$('status').textContent='● MANUAL'};
+$('save').onclick=()=>{let link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['observation,input,result_from_fourth\n'+a.map((x,j)=>[j+1,x,j<3?'':metric(a.slice(0,j+1))].join(',')).join('\n')],{type:'text/csv'}));link.download='235-window.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)};
+$('formula').textContent=metric.toString();reset()
+
+if(location.protocol==='http:' && location.hostname==='127.0.0.1'){
+ const stream=new EventSource('/stream');
+ stream.onopen=()=>{$('status').textContent='● LISTENING'};
+ stream.onmessage=e=>{pause();append(JSON.parse(e.data));$('status').textContent='● LIVE INPUT'};
+ stream.onerror=()=>{$('status').textContent='● RECONNECTING'};
+}
+</script></html>
